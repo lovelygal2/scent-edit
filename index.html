@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Scent Edit</title>
+  <style>
+    :root {
+      --espresso: #231712;
+      --espresso-deep: #180F0C;
+      --espresso-soft: #36251E;
+      --cream: #F7F2EA;
+      --cream-card: #FDFBF7;
+      --cream-muted: #EBE3D5;
+      --gold: #C5A059;
+      --gold-light: #DFC388;
+      --gold-subtle: rgba(197, 160, 89, 0.16);
+      --text-main: #231712;
+      --text-muted: #6E5D53;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      padding-bottom: 94px;
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(180deg, var(--espresso-deep) 0%, var(--espresso) 100%);
+      color: var(--cream);
+      padding: 20px 16px 16px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+    }
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .pill-toggle {
+      background: rgba(247, 242, 234, 0.1);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      margin: 0 0 4px;
+      color: var(--espresso);
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+    .card {
+      background: var(--cream-card);
+      border: 1px solid var(--cream-muted);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(35, 23, 18, 0.05);
+    }
+    .editor-card {
+      background: #FFFDF9;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .editor-card.open { display: block; }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .house-name {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .scent-name {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      margin: 2px 0 0;
+      color: var(--espresso);
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-verified { background: var(--espresso); color: var(--gold-light); border: 1px solid var(--gold); }
+    .badge-example { background: #EAE1D2; color: #5E4E44; }
+    .badge-cat {
+      background: var(--gold-subtle);
+      color: var(--espresso);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    .notes-line {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 8px 0 10px;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      border-top: 1px solid var(--cream-muted);
+      padding-top: 10px;
+    }
+    button.btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--espresso);
+      color: var(--gold-light);
+      width: 100%;
+    }
+    .btn-small {
+      width: auto;
+      padding: 8px 14px;
+    }
+    .btn-action {
+      background: var(--cream);
+      color: var(--espresso);
+      border: 1px solid var(--cream-muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-danger {
+      color: #8B2E2E;
+      border-color: #E2C6C6;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--cream-card);
+      border: 1px solid var(--cream-muted);
+      color: var(--text-muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--espresso);
+      color: var(--gold-light);
+      border-color: var(--espresso);
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--cream-muted);
+      background: #FFFFFF;
+      color: var(--espresso);
+      font-family: inherit;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .ritual-box {
+      background: linear-gradient(145deg, var(--espresso) 0%, var(--espresso-soft) 100%);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .ritual-step {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+    }
+    .ritual-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .step-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .step-title {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      margin: 2px 0;
+    }
+    .step-desc {
+      font-size: 13px;
+      opacity: 0.92;
+      margin: 2px 0 0;
+    }
+    .bar-row { margin-bottom: 12px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: var(--cream-muted); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--espresso), var(--gold)); border-radius: 999px; }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--espresso-deep);
+      border-top: 1px solid rgba(197, 160, 89, 0.35);
+      display: flex;
+      overflow-x: auto;
+      padding: 10px 4px 14px;
+      z-index: 99;
+    }
+    nav button {
+      flex: 1 0 auto;
+      min-width: 72px;
+      background: none;
+      border: none;
+      color: #B4A498;
+      font-size: 11px;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 6px;
+      white-space: nowrap;
+    }
+    nav button.active {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="eyebrow">Personal Fragrance &amp; Body Atelier</span>
+  <div class="header-row">
+    <h1>The Scent Edit</h1>
+    <button type="button" class="pill-toggle" id="toggleExamplesBtn" onclick="toggleExamples()">Verified Only</button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. MY WARDROBE -->
+  <section id="tab-wardrobe" class="section active">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div>
+        <h2 class="section-title">My Wardrobe</h2>
+        <p class="section-sub" id="wardrobeSummary" style="margin:0;">20 Verified items</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-small" onclick="openWardrobeEditor()">+ Add Scent</button>
+    </div>
+
+    <div id="wardrobeEditor" class="editor-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="wardrobeEditorTitle" style="font-family:Georgia,serif; font-size:18px;">Add Verified Product</strong>
+        <button type="button" class="btn-action" onclick="closeWardrobeEditor()">Cancel</button>
+      </div>
+      <input type="hidden" id="editWardrobeId" />
+      <label>Brand / House</label>
+      <input type="text" id="wHouse" placeholder="e.g., Guerlain" />
+      <label>Product Name</label>
+      <input type="text" id="wName" placeholder="e.g., Spiritueuse Double Vanille" />
+      <label>Category</label>
+      <select id="wCat">
+        <option value="Perfume">Perfume</option>
+        <option value="Body Oil">Body Oil / Balm</option>
+        <option value="Lotion">Lotion / Cream</option>
+        <option value="Shower Prep">Shower Prep</option>
+        <option value="Mist">Mist</option>
+      </select>
+      <label>Scent Family</label>
+      <select id="wFamily">
+        <option value="Amber Vanilla">Amber Vanilla</option>
+        <option value="Floral Chypre">Floral Chypre</option>
+        <option value="Smoky Leather">Smoky Leather</option>
+        <option value="Warm Gourmand">Warm Gourmand</option>
+        <option value="Clean / Neutral Base">Clean / Neutral Base</option>
+        <option value="Fresh & Woody">Fresh & Woody</option>
+      </select>
+      <label>Key Notes &amp; Usage</label>
+      <input type="text" id="wNotes" placeholder="e.g., Bourbon Vanilla, Benzoin, Rum" />
+      <button type="button" class="btn btn-primary" onclick="saveWardrobeItem()">Save to Wardrobe</button>
+    </div>
