@@ -7,65 +7,62 @@
 </head>
 <body>
 <script>
-(function() {
-  const INV_KEY = 'scent_edit_inv_v30';
-  const WISH_KEY = 'scent_edit_wish_v30';
-
-  const DEF_INV = [
-    { id: 'v1', house: 'Guerlain', name: 'Spiritueuse Double Vanille', category: 'Perfume', family: 'Amber Vanilla', notes: 'Bourbon Vanilla, Benzoin, Rum, Cedar, Incense', verified: true },
-    { id: 'v2', house: 'Dior', name: 'Miss Dior Eau de Parfum', category: 'Perfume', family: 'Floral Chypre', notes: 'Centifolia Rose, Iris, Peony, Creamy Sandalwood, Vanilla', verified: true },
-    { id: 'v3', house: 'Yves Saint Laurent', name: 'Babycat Eau de Parfum', category: 'Perfume', family: 'Smoky Leather', notes: 'Suede, Bourbon Vanilla, Pink Pepper, Olibanum, Saffron', verified: true },
-    { id: 'v4', house: 'Chanel', name: 'Coco Mademoiselle Eau de Parfum', category: 'Perfume', family: 'Floral Chypre', notes: 'Sicilian Orange, Turkish Rose, Jasmine, Patchouli, White Musk', verified: true },
-    { id: 'v5', house: 'Kayali', name: 'Vanilla 28 Eau de Parfum', category: 'Perfume', family: 'Warm Gourmand', notes: 'Vanilla Orchid, Tonka Bean, Brown Sugar, Amber Woods, Musk', verified: true },
-    { id: 'v6', house: 'Yves Saint Laurent', name: 'Black Opium Eau de Parfum', category: 'Perfume', family: 'Warm Gourmand', notes: 'Black Coffee, White Florals, Vanilla, Cedarwood, Patchouli', verified: true },
-    { id: 'v7', house: 'Custom Blend', name: 'Whipped Raw Shea Butter Balm', category: 'Body Oil', family: 'Clean / Neutral Base', notes: "3:1 Raw Shea Butter + Dr. Bronner's or L'Occitane Oil (Sensitive-Skin & Heel Seal)", verified: true },
-    { id: 'v8', house: "Dr. Bronner's", name: 'Organic Shea Butter Body Oil', category: 'Body Oil', family: 'Clean / Neutral Base', notes: 'Unscented Organic Shea, Jojoba, Avocado & Hemp Oils (Sensitive-Skin Safe)', verified: true },
-    { id: 'v9', house: "L'Occitane", name: 'Almond Supple Skin Oil', category: 'Body Oil', family: 'Warm Gourmand', notes: 'Sweet Almond, Warm Vanilla-Nutty Accord, Musk', verified: true },
-    { id: 'v10', house: "Dr. Teal's", name: 'Shea Butter & Almond Body Oil', category: 'Body Oil', family: 'Warm Gourmand', notes: 'Shea Butter, Sweet Almond Oil, Jojoba Oil, Cocoa Butter', verified: true },
-    { id: 'v11', house: "L'Occitane", name: 'Shea Butter Hand Cream', category: 'Lotion', family: 'Clean / Neutral Base', notes: '20% Organic Shea Butter, Honey, Almond & Coconut Oil (Hands & Foot Care)', verified: true },
-    { id: 'v12', house: "Dr. Teal's", name: 'Shea Butter & Almond Body Lotion', category: 'Lotion', family: 'Warm Gourmand', notes: 'Shea Butter, Sweet Almond Oil, Cocoa Butter, Vitamin E', verified: true },
-    { id: 'v13', house: "Dr. Teal's", name: 'Vanilla Body Lotion', category: 'Lotion', family: 'Amber Vanilla', notes: 'Creamy Vanilla, Shea Butter, Warm Sugar', verified: true },
-    { id: 'v14', house: 'Dove', name: 'Beauty Bar Soap Original', category: 'Shower Prep', family: 'Clean / Neutral Base', notes: '1/4 Moisturizing Cream • Gentle pH-Neutral Cleanser for Dry, Sensitive Skin', verified: true },
-    { id: 'v15', house: 'Dove', name: 'Deep Moisture Body Wash', category: 'Shower Prep', family: 'Clean / Neutral Base', notes: 'MicroMoisture Renewing Cream Wash • Sulfate-Free Hydration Base', verified: true },
-    { id: 'v16', house: 'Naturium', name: 'The Glow Getter Multi-Oil Body Wash', category: 'Shower Prep', family: 'Clean / Neutral Base', notes: 'Linoleic-Rich Oils, Squalane & Glycerin • Oil-to-Gel Hydrating Cleanser', verified: true },
-    { id: 'v17', house: 'Naturium', name: 'The Energizer Body Wash (Mandelic Acid)', category: 'Shower Prep', family: 'Fresh & Woody', notes: 'Cooling & Refreshing Formula with Mandelic Acid • Gentle Exfoliating & Odor-Control Wash', verified: true },
-    { id: 'v18', house: 'Nécessaire', name: 'The Deodorant Fragrance-Free', category: 'Shower Prep', family: 'Clean / Neutral Base', notes: 'Mandelic & Lactic Acids, Zinc, Niacinamide (Apply After Alcohol-Free Rose Witch Hazel)', verified: true },
-    { id: 'v19', house: "L'Occitane", name: 'Almond Shower Oil', category: 'Shower Prep', family: 'Warm Gourmand', notes: 'In-Shower Cleansing & Bath Oil • Sweet Almond & Silky Milk Lather', verified: true },
-    { id: 'v20', house: "Dr. Teal's", name: 'Shea Butter & Almond Body Sugar Scrub', category: 'Shower Prep', family: 'Warm Gourmand', notes: 'In-Shower & Foot Exfoliant • Sugar Crystals, Shea Butter & Sweet Almond Oil', verified: true },
-    { id: 'ex1', house: 'Sol de Janeiro (Example)', name: 'Cheirosa 62 Hair & Body Mist', category: 'Mist', family: 'Warm Gourmand', notes: 'Pistachio, Salted Caramel, Vanilla (Optional Mist Placeholder)', verified: false }
-  ];
-
-  const DEF_WISH = [
-    { id: 'w1', house: 'Creed', name: 'Carmina', category: 'Perfume', notes: 'Black Cherry, Saffron, Pink Pepper, Rose de Mai, Cashmere Wood, Frankincense, Myrrh' },
-    { id: 'w2', house: 'Creed', name: 'Sublime Vanille', category: 'Perfume', notes: 'Bourbon & Tahitian Vanilla, Tonka Bean, Bergamot, Lemon, White Musk (Office & Warm-Weather Vanilla)' },
-    { id: 'w3', house: 'Kilian Paris', name: 'Rolling in Love', category: 'Perfume', notes: "Almond Milk, Ambrette, Iris, Tonka Bean, Vanilla, Musk — pairs with L'Occitane Almond" },
-    { id: 'w4', house: 'Maison Francis Kurkdjian', name: 'Gentle Fluidity Gold', category: 'Perfume', notes: 'Juniper Berries, Nutmeg, Coriander, Ambery Woods, Vanilla, Musk (Subtle Cozy Office Signature)' },
-    { id: 'w5', house: 'Frédéric Malle', name: 'Portrait of a Lady', category: 'Perfume', notes: 'Turkish Rose, Blackcurrant, Clove, Patchouli, Frankincense' },
-    { id: 'w6', house: 'Frédéric Malle', name: 'Musc Ravageur', category: 'Perfume', notes: 'Bergamot, Cinnamon, Clove, Vanilla, Tonka Bean, Amber Musk' },
-    { id: 'w7', house: 'Louis Vuitton', name: 'Attrape-Rêves', category: 'Perfume', notes: 'Lychee, Peony, Raw Cocoa, Patchouli Heart — bridges Coco Mademoiselle & Vanilla 28' },
-    { id: 'w8', house: 'Louis Vuitton', name: 'Fantasmagory', category: 'Perfume', notes: 'Ginger, Almond, Vanilla, Soft Leather — layers with L’Occitane Almond Oil' },
-    { id: 'w9', house: 'Louis Vuitton', name: 'Spell On You', category: 'Perfume', notes: 'Tuscan Iris, Rose, Sambac Jasmine, White Musk — soft daytime floral' },
-    { id: 'w10', house: 'Louis Vuitton', name: 'Cœur Battant', category: 'Perfume', notes: 'Crisp Pear, Egyptian Jasmine, Ambrette, Patchouli — fresh chypre' },
-    { id: 'w11', house: 'Byredo', name: "Bal d'Afrique Absolu de Parfum", category: 'Perfume', notes: 'Bergamot, Blackcurrant, Praline, Violet, Black Amber, Vetiver' },
-    { id: 'w12', house: 'Byredo', name: 'Vanille Antique (Night Veils)', category: 'Perfume', notes: 'Dark Plum, Cashmere Wood, Labdanum, Madagascan Vanilla' },
-    { id: 'w13', house: 'Byredo', name: 'Bibliothèque', category: 'Perfume', notes: 'Plum, Peach, Violet, Leather, Patchouli — echoes YSL Babycat' },
-    { id: 'w14', house: 'Byredo', name: 'Mojave Ghost', category: 'Perfume', notes: 'Ambrette, Nesberry, Magnolia, Violet, Sandalwood — airy office skin scent' },
-    { id: 'w15', house: 'Josie Maran', name: 'Whipped Argan Oil Body Butter (Vanilla Bean)', category: 'Lotion', notes: '100% Pure Argan Oil & Shea • Pairs with Spiritueuse Double Vanille, Vanilla 28 & Babycat' },
-    { id: 'w16', house: "L'Occitane", name: 'Almond Milk Concentrate', category: 'Lotion', notes: 'Silky Sweet Almond Cream • Pairs with Coco Mademoiselle, Miss Dior & LV Florals' },
-    { id: 'w17', house: 'Salt & Stone', name: 'Santal & Vetiver Body Mist', category: 'Mist', notes: 'Australian Sandalwood, Amber, Cardamom, Iris, Violet, Cedar (Clean Spa Lounging Mist)' },
-    { id: 'w18', house: 'Sol de Janeiro', name: 'Cheirosa 71 Hair & Body Mist', category: 'Mist', notes: 'Caramelized Vanilla, Toasted Macadamia, Sea Salt, Tonka Bean (Cozy Gourmand Mist)' },
-    { id: 'w19', house: 'Bathorium', name: 'Milk Mineral Bath Soak', category: 'Body Oil', notes: 'Coconut Milk, Colloidal Oat Flour, Dead Sea Salt, Madagascar Vanilla (Sensitive-Skin Safe, No Essential Oils)' },
-    { id: 'w20', house: 'Laura Mercier', name: 'Ambre Vanille Honey Bath', category: 'Body Oil', notes: 'Creamy Honeyed Bubbles • Warm Amber, Vanilla, Almond & Heliotrope' },
-    { id: 'w21', house: 'Elemis', name: 'Skin Nourishing Milk Bath', category: 'Body Oil', notes: 'Milk Proteins, Sweet Almond, Jojoba, Macadamia & Oat Kernel Extracts' },
-    { id: 'w22', house: 'Ardent Goods', name: 'Soothing Coconut Milk Bath', category: 'Body Oil', notes: 'Unscented • Coconut Milk, Colloidal Oatmeal & Whole Chamomile Flowers' },
-    { id: 'w23', house: 'Carpe', name: 'Sweat Absorbing Breast Lotion (Unscented)', category: 'Sensitive Lotion', notes: 'Lotion-to-Powder • Tapioca Starch, Silica, Niacinamide & Aloe (Under-Bust & Inner Thighs)' },
-    { id: 'w24', house: "Burt's Bees", name: 'Baby Dusting Powder', category: 'Sensitive Lotion', notes: 'Talc-Free Cornstarch, Sodium Bicarbonate, Kaolin & Bentonite Clays' },
-    { id: 'w25', house: 'Megababe', name: 'Thigh Rescue Anti-Chafe Stick', category: 'Sensitive Lotion', notes: 'Fragrance-Free Balm • Aloe, Grapeseed Oil, Shea Butter & Vitamin E' },
-    { id: 'w26', house: 'Thayers', name: 'Alcohol-Free Rose Petal Witch Hazel', category: 'Sensitive Lotion', notes: 'Pre-Deodorant Prep • Witch Hazel, Rose Water & Aloe Vera (Let Dry 60s Before Nécessaire)' },
-    { id: 'w27', house: 'La Roche-Posay', name: 'Lipikar AP+M Triple Repair Cream', category: 'Sensitive Lotion', notes: 'Fragrance-Free • Shea Butter, Ceramides, Niacinamide (Arms & Neck Barrier)' }
-  ];
-
-  let inv = DEF_INV.slice();
-  let wish = DEF_WISH.slice();
-  try {
-    const si = localStorage.getItem(INV_KEY); if (si) inv = JSON.parse(si);
+(function(){
+const KEY='scent_edit_state_v32';
+const SEED=[
+['v1','Guerlain','Spiritueuse Double Vanille','Perfume','Amber Vanilla','Cool',0,'Bourbon Vanilla, Benzoin, Rum, Cedar, Incense','verified'],
+['v2','Dior','Miss Dior Eau de Parfum','Perfume','Floral Chypre','All',0,'Centifolia Rose, Iris, Peony, Creamy Sandalwood, Vanilla','verified'],
+['v3','Yves Saint Laurent','Babycat Eau de Parfum','Perfume','Smoky Leather','Cool',0,'Suede, Bourbon Vanilla, Pink Pepper, Olibanum, Saffron','verified'],
+['v4','Chanel','Coco Mademoiselle Eau de Parfum','Perfume','Floral Chypre','All',0,'Sicilian Orange, Turkish Rose, Jasmine, Patchouli, White Musk','verified'],
+['v5','Kayali','Vanilla 28 Eau de Parfum','Perfume','Warm Gourmand','Cool',0,'Vanilla Orchid, Tonka Bean, Brown Sugar, Amber Woods, Musk','verified'],
+['v6','Yves Saint Laurent','Black Opium Eau de Parfum','Perfume','Warm Gourmand','Cool',0,'Black Coffee, White Florals, Vanilla, Cedarwood, Patchouli','verified'],
+['v7','Custom Blend','Whipped Raw Shea Butter Balm','Body Oil','Clean / Neutral Base','All',1,"3:1 Raw Shea Butter + Dr. Bronner's or L'Occitane Oil (Sensitive-Skin & Heel Seal)",'verified'],
+['v8',"Dr. Bronner's",'Organic Shea Butter Body Oil','Body Oil','Clean / Neutral Base','All',1,'Unscented Organic Shea, Jojoba, Avocado & Hemp Oils (Sensitive-Skin Safe)','verified'],
+['v9',"L'Occitane",'Almond Supple Skin Oil','Body Oil','Warm Gourmand','All',0,'Sweet Almond, Warm Vanilla-Nutty Accord, Musk','verified'],
+['v10',"Dr. Teal's",'Shea Butter & Almond Body Oil','Body Oil','Warm Gourmand','All',0,'Shea Butter, Sweet Almond Oil, Jojoba Oil, Cocoa Butter','verified'],
+['v11',"L'Occitane",'Shea Butter Hand Cream','Lotion','Clean / Neutral Base','All',1,'20% Organic Shea Butter, Honey, Almond & Coconut Oil (Hands & Foot Care)','verified'],
+['v12',"Dr. Teal's",'Shea Butter & Almond Body Lotion','Lotion','Warm Gourmand','All',0,'Shea Butter, Sweet Almond Oil, Cocoa Butter, Vitamin E','verified'],
+['v13',"Dr. Teal's",'Vanilla Body Lotion','Lotion','Amber Vanilla','Cool',0,'Creamy Vanilla, Shea Butter, Warm Sugar','verified'],
+['v14','Dove','Beauty Bar Soap Original','Shower Prep','Clean / Neutral Base','All',1,'1/4 Moisturizing Cream • Gentle pH-Neutral Cleanser for Dry, Sensitive Skin','verified'],
+['v15','Dove','Deep Moisture Body Wash','Shower Prep','Clean / Neutral Base','All',1,'MicroMoisture Renewing Cream Wash • Sulfate-Free Hydration Base','verified'],
+['v16','Naturium','The Glow Getter Multi-Oil Body Wash','Shower Prep','Clean / Neutral Base','All',1,'Linoleic-Rich Oils, Squalane & Glycerin • Oil-to-Gel Hydrating Cleanser','verified'],
+['v17','Naturium','The Energizer Body Wash (Mandelic Acid)','Shower Prep','Fresh & Woody','Warm',1,'Cooling & Refreshing Formula with Mandelic Acid • Gentle Exfoliating & Odor-Control Wash','verified'],
+['v18','Nécessaire','The Deodorant Fragrance-Free','Shower Prep','Clean / Neutral Base','All',1,'Mandelic & Lactic Acids, Zinc, Niacinamide (Apply After Alcohol-Free Rose Witch Hazel)','verified'],
+['v19',"L'Occitane",'Almond Shower Oil','Shower Prep','Warm Gourmand','All',0,'In-Shower Cleansing & Bath Oil • Sweet Almond & Silky Milk Lather','verified'],
+['v20',"Dr. Teal's",'Shea Butter & Almond Body Sugar Scrub','Shower Prep','Warm Gourmand','All',0,'In-Shower & Foot Exfoliant • Sugar Crystals, Shea Butter & Sweet Almond Oil','verified'],
+['ex1','Sol de Janeiro (Example)','Cheirosa 62 Hair & Body Mist','Mist','Warm Gourmand','Warm',0,'Pistachio, Salted Caramel, Vanilla (Optional Mist Placeholder)','example'],
+['w1','Creed','Carmina','Perfume','Floral Chypre','Cool',0,'Black Cherry, Saffron, Pink Pepper, Rose de Mai, Cashmere Wood, Frankincense, Myrrh','wishlist'],
+['w2','Creed','Sublime Vanille','Perfume','Amber Vanilla','All',0,'Bourbon & Tahitian Vanilla, Tonka Bean, Bergamot, Lemon, White Musk (Office & Warm-Weather Vanilla)','wishlist'],
+['w3','Kilian Paris','Rolling in Love','Perfume','Warm Gourmand','Cool',0,"Almond Milk, Ambrette, Iris, Tonka Bean, Vanilla, Musk — pairs with L'Occitane Almond",'wishlist'],
+['w4','Maison Francis Kurkdjian','Gentle Fluidity Gold','Perfume','Amber Vanilla','All',0,'Juniper Berries, Nutmeg, Coriander, Ambery Woods, Vanilla, Musk (Subtle Cozy Office Signature)','wishlist'],
+['w5','Frédéric Malle','Portrait of a Lady','Perfume','Floral Chypre','Cool',0,'Turkish Rose, Blackcurrant, Clove, Patchouli, Frankincense','wishlist'],
+['w6','Frédéric Malle','Musc Ravageur','Perfume','Amber Vanilla','Cool',0,'Bergamot, Cinnamon, Clove, Vanilla, Tonka Bean, Amber Musk','wishlist'],
+['w7','Louis Vuitton','Attrape-Rêves','Perfume','Floral Chypre','All',0,'Lychee, Peony, Raw Cocoa, Patchouli Heart — bridges Coco Mademoiselle & Vanilla 28','wishlist'],
+['w8','Louis Vuitton','Fantasmagory','Perfume','Smoky Leather','Cool',0,"Ginger, Almond, Vanilla, Soft Leather — layers with L'Occitane Almond Oil",'wishlist'],
+['w9','Louis Vuitton','Spell On You','Perfume','Floral Chypre','Warm',0,'Tuscan Iris, Rose, Sambac Jasmine, White Musk — soft daytime floral','wishlist'],
+['w10','Louis Vuitton','Cœur Battant','Perfume','Floral Chypre','Warm',0,'Crisp Pear, Egyptian Jasmine, Ambrette, Patchouli — fresh chypre','wishlist'],
+['w11','Byredo',"Bal d'Afrique Absolu de Parfum",'Perfume','Fresh & Woody','All',0,'Bergamot, Blackcurrant, Praline, Violet, Black Amber, Vetiver','wishlist'],
+['w12','Byredo','Vanille Antique (Night Veils)','Perfume','Amber Vanilla','Cool',0,'Dark Plum, Cashmere Wood, Labdanum, Madagascan Vanilla','wishlist'],
+['w13','Byredo','Bibliothèque','Perfume','Smoky Leather','Cool',0,'Plum, Peach, Violet, Leather, Patchouli — echoes YSL Babycat','wishlist'],
+['w14','Byredo','Mojave Ghost','Perfume','Fresh & Woody','Warm',0,'Ambrette, Nesberry, Magnolia, Violet, Sandalwood — airy office skin scent','wishlist'],
+['w15','Josie Maran','Whipped Argan Oil Body Butter (Vanilla Bean)','Lotion','Amber Vanilla','Cool',0,'100% Pure Argan Oil & Shea • Pairs with Spiritueuse Double Vanille, Vanilla 28 & Babycat','wishlist'],
+['w16',"L'Occitane",'Almond Milk Concentrate','Lotion','Warm Gourmand','All',0,'Silky Sweet Almond Cream • Pairs with Coco Mademoiselle, Miss Dior & LV Florals','wishlist'],
+['w17','Salt & Stone','Santal & Vetiver Body Mist','Mist','Fresh & Woody','All',0,'Australian Sandalwood, Amber, Cardamom, Iris, Violet, Cedar (Clean Spa Lounging Mist)','wishlist'],
+['w18','Sol de Janeiro','Cheirosa 71 Hair & Body Mist','Mist','Warm Gourmand','Cool',0,'Caramelized Vanilla, Toasted Macadamia, Sea Salt, Tonka Bean (Cozy Gourmand Mist)','wishlist'],
+['w19','Bathorium','Milk Mineral Bath Soak','Body Oil','Amber Vanilla','All',1,'Coconut Milk, Colloidal Oat Flour, Dead Sea Salt, Madagascar Vanilla (Sensitive-Skin Safe, No Essential Oils)','wishlist'],
+['w20','Laura Mercier','Ambre Vanille Honey Bath','Body Oil','Amber Vanilla','Cool',0,'Creamy Honeyed Bubbles • Warm Amber, Vanilla, Almond & Heliotrope','wishlist'],
+['w21','Elemis','Skin Nourishing Milk Bath','Body Oil','Clean / Neutral Base','All',1,'Milk Proteins, Sweet Almond, Jojoba, Macadamia & Oat Kernel Extracts','wishlist'],
+['w22','Ardent Goods','Soothing Coconut Milk Bath','Body Oil','Clean / Neutral Base','All',1,'Unscented • Coconut Milk, Colloidal Oatmeal & Whole Chamomile Flowers','wishlist'],
+['w23','Carpe','Sweat Absorbing Breast Lotion (Unscented)','Sensitive Lotion','Clean / Neutral Base','Warm',1,'Lotion-to-Powder • Tapioca Starch, Silica, Niacinamide & Aloe (Under-Bust & Inner Thighs)','wishlist'],
+['w24',"Burt's Bees",'Baby Dusting Powder','Sensitive Lotion','Clean / Neutral Base','Warm',1,'Talc-Free Cornstarch, Sodium Bicarbonate, Kaolin & Bentonite Clays','wishlist'],
+['w25','Megababe','Thigh Rescue Anti-Chafe Stick','Sensitive Lotion','Clean / Neutral Base','Warm',1,'Fragrance-Free Balm • Aloe, Grapeseed Oil, Shea Butter & Vitamin E','wishlist'],
+['w26','Thayers','Alcohol-Free Rose Petal Witch Hazel','Sensitive Lotion','Clean / Neutral Base','All',1,'Pre-Deodorant Prep • Witch Hazel, Rose Water & Aloe Vera (Let Dry 60s Before Nécessaire)','wishlist'],
+['w27','La Roche-Posay','Lipikar AP+M Triple Repair Cream','Sensitive Lotion','Clean / Neutral Base','All',1,'Fragrance-Free • Shea Butter, Ceramides, Niacinamide (Arms & Neck Barrier)','wishlist']
+];
+let items=SEED.map(r=>({id:r[0],house:r[1],name:r[2],category:r[3],family:r[4],season:r[5],safe:!!r[6],notes:r[7],status:r[8]}));
+try{const s=localStorage.getItem(KEY);if(s)items=JSON.parse(s);}catch(e){}
+let wCat='All',wSea='All',wiCat='All',showEx=false,tab='wardrobe';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items));}catch(e){}};
+const ward=()=>items.filter(i=>i.status==='verified'||(showEx&&i.status==='example'));
+const wish=()=>items.filter(i=>i.status==='wishlist');
+const st=document.createElement('style');
