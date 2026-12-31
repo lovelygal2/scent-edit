@@ -107,6 +107,62 @@ ch.append(lf,el('span','bdg '+(it.status==='verified'?'bver':'bex'),it.status===
 const tg=el('div');tg.append(el('span','bcat',it.category),el('span','bcat',it.family),el('span','bcat',it.season==='All'?'All-Season':it.season));
 if(it.safe)tg.appendChild(el('span','bsafe','Sensitive-Safe'));
 const ar=el('div','cact');
-</script></body></html>
-</script></body></html>
+const eb=el('button','bact','Edit',{type:'button'});eb.onclick=()=>{editId=it.id;et.textContent='Edit Product';iH.value=it.house;iN.value=it.name;sC.value=it.category;sF.value=it.family;sSe.value=it.season;iNo.value=it.notes;ed.style.display='block';ed.scrollIntoView({behavior:'smooth'});};
+const db=el('button','bact bdng','Remove',{type:'button'});db.onclick=()=>{items=items.filter(x=>x.id!==it.id);save();render();};
+ar.append(eb,db);card.append(ch,tg,el('div','nline',it.notes),ar);main.appendChild(card);
+});
+}else if(tab==='layer'){
+main.append(el('h2','stitle','Layer Me'),el('p','ssub','Sensitive-skin 5-step rituals from your wardrobe.'));
+const card=el('div','card'),perfs=ward().filter(i=>i.category==='Perfume'),sP=el('select'),sM=el('select'),out=el('div');
+sP.appendChild(el('option','','Auto-select best match',{value:''}));perfs.forEach(p=>sP.appendChild(el('option','',p.house+' — '+p.name,{value:p.id})));
+[['amber','Velvet Vanilla & Warm Almond'],['floral','Chic Parisian Floral & Chypre'],['smoky','Smoky Suede & Nocturnal Coffee'],['calm','Sensitive-Skin Calm & Neutral Barrier']].forEach(([v,t])=>sM.appendChild(el('option','',t,{value:v})));
+const rb=el('button','btn','Compose Layering Ritual',{type:'button'});
+rb.onclick=()=>{const all=ward(),m=sM.value,p=perfs.find(x=>x.id===sP.value)||(m==='floral'?perfs.find(x=>x.family==='Floral Chypre'):m==='smoky'?perfs.find(x=>x.family==='Smoky Leather'):perfs[0]),lot=all.find(x=>x.category==='Lotion'&&(m==='amber'?x.name.includes('Vanilla'):x.name.includes('Almond')))||all.find(x=>x.category==='Lotion'),oil=all.find(x=>x.category==='Body Oil'&&(m==='calm'||m==='floral'?x.safe:x.house==="L'Occitane"))||all.find(x=>x.category==='Body Oil');out.innerHTML='';out.appendChild(rBox('Sensitive-Skin Layering Stack',p.house+' — '+p.name,[['1. Shower Cleanse',"L'Occitane Almond Shower Oil or Dove / Naturium Wash",'Cleanses gently without stripping sensitive, dry skin.'],lot?['2. Lotion Cushion (Arms & Neck)',lot.house+' — '+lot.name,'Apply to damp skin before oil or balm.']:null,oil?['3. Lipid Seal (Arms & Neck)',oil.house+' — '+oil.name,'Lock in hydration and buffer pulse points.']:null,['4. Signature Scent',p.house+' — '+p.name,'Mist 1–2 sprays onto oiled forearms or clothes/hair (off sensitive neck skin).']].filter(Boolean)));};
+card.append(el('label','','Anchor Perfume'),sP,el('label','','Ritual Mood'),sM,rb);main.append(card,out);
+}else if(tab==='sotd'){
+main.append(el('h2','stitle','Scent of the Day'),el('p','ssub','Tailored daily pick with sensitive-skin guidance.'));
+const card=el('div','card'),sW=el('select'),sS=el('select'),out=el('div');
+[['cool','Crisp / Cool'],['warm','Warm / Sunny'],['rainy','Rainy / Cozy'],['evening','Cold Evening']].forEach(([v,t])=>sW.appendChild(el('option','',t,{value:v})));
+[['everyday','Polished Everyday'],['date','Date Night / Event'],['cozy','Cozy Cashmere / Home'],['work','Office / Clean Chic']].forEach(([v,t])=>sS.appendChild(el('option','',t,{value:v})));
+const rb=el('button','btn',"Curate Today's Edit",{type:'button'});
+rb.onclick=()=>{const perfs=ward().filter(i=>i.category==='Perfume'),w=sW.value,s=sS.value,p=(s==='date'||w==='evening')?perfs.find(x=>x.name.includes('Babycat')):(s==='work'||w==='warm')?perfs.find(x=>x.name.includes('Miss Dior')):perfs[0];out.innerHTML='';out.appendChild(rBox("Today's Recommendation",p.house+' — '+p.name,[['1. Lotion + Shea Barrier',"Dr. Teal's Lotion + Custom Whipped Raw Shea Balm",'Hydrate arms and neck first so reactive skin stays calm.'],['2. Office & Daytime Spray Guide','1–2 Sprays on Oiled Forearms','Tap wrists gently—never rub—and keep sprays off sensitive neck skin.']]));};
+card.append(el('label','','Weather'),sW,el('label','','Setting'),sS,rb);main.append(card,out);
+}else if(tab==='bath'){
+main.append(el('h2','stitle','Bath & Spa Rituals'),el('p','ssub','Soothing sequences for dry, sensitive skin and lasting fragrance.'),
+rBox('Ritual I • Evening Indulgence','Luxury Bath & Scent Ritual',[['1. Warm Oil or Milk Soak',"L'Occitane Almond Shower Oil or Milk Bath Soak",'Pour 2–3 capfuls under warm (never hot) water—or dissolve a colloidal oat & coconut milk soak—to soften skin without stripping lipids.'],['2. Gentle Sugar Buff (2–3x Weekly)',"Dr. Teal's Shea Butter & Almond Body Sugar Scrub",'After 10 minutes, massage gently over arms, legs, and elbows (skipping delicate neck skin) and rinse lightly.'],['3. Moisture Cushion & Shea Lock',"Dr. Teal's Lotion + Custom Whipped Raw Shea Butter Balm",'Smooth lotion onto damp skin, then press whipped shea balm over forearms, elbows, and neck to seal overnight hydration.'],['4. Intimate Evening Veil','Guerlain Spiritueuse Double Vanille or Kayali Vanilla 28','Mist 1–2 sprays onto shea-primed forearms or pajama/robe collar.']]),
+rBox('Ritual II • Calm & Grounding','Post-Bath Clean Spa Ritual',[['1. Neutral Barrier & Unscented Shea Seal',"Fragrance-Free Lotion + Whipped Raw Shea Balm (Dr. Bronner's Batch)",'Keep skin slightly damp after bathing and press the 100% unscented shea balm over arms and neck so reactive skin stays calm.'],['2. Clean Spa Loungewear Mist','Salt & Stone Santal & Vetiver Body Mist','Spray 2–3 mists onto your robe, loungewear, hair ends, and pillowcase—enjoying Australian sandalwood, iris, and cedar without alcohol on skin.']]));
+}else if(tab==='footcare'){
+main.append(el('h2','stitle','Foot Care & Callus Repair'),el('p','ssub','Gentle, barrier-safe softening protocol for dry heels and calluses.'),
+rBox('Weekly & Nightly Protocol','Velvet Heel & Callus Renewal',[['Step 1 • Warm Softening Soak (10–15 Mins)',"Warm Water + L'Occitane Almond Shower Oil",'Soak feet in warm water with 1–2 capfuls of Almond Shower Oil to soften hardened keratin gently.'],['Step 2 • Light Buffing (Never Over-File)',"Fine Glass Foot File + Dr. Teal's Almond Sugar Scrub",'On damp heels, lightly buff thickened callus areas in one direction—stop while skin still feels cushioned, then polish with scrub.'],['Step 3 • Gentle Smoothing + Rich Cream',"Naturium Mandelic Wash / Urea Cream + L'Occitane Shea Cream",'Smooth rough calluses gently (avoiding cracked skin), then massage rich shea cream over entire feet.'],['Step 4 • Overnight Occlusive Sock Mask','Custom Whipped Raw Shea Butter Balm + Cotton Socks','Coat heels and calluses generously with Whipped Raw Shea Butter Balm and wear breathable cotton socks overnight.']]));
+}else if(tab==='wishlist'){
+const list=wish().filter(w=>wiCat==='All'||w.category===wiCat);
+const top=el('div');top.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px';
+const tb=el('div');tb.append(el('h2','stitle','Wishlist'),Object.assign(el('p','ssub',wish().length+' Curated Picks'),{style:'margin:0'}));
+const addB=el('button','btn bsm','+ Add Wish',{type:'button'});top.append(tb,addB);main.appendChild(top);
+const ed=el('div','ed');ed.style.display='none';
+const eh=el('div');eh.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px';
+const cb=el('button','bact','Cancel',{type:'button'});cb.onclick=()=>{ed.style.display='none';};eh.append(Object.assign(el('strong','','Add Wishlist Item'),{style:'font-family:Georgia,serif;font-size:18px'}),cb);
+const wH=el('input','',{},{placeholder:'House'}),wN=el('input','',{},{placeholder:'Product Name'}),wC=el('select'),wNo=el('input','',{},{placeholder:'Notes...'});
+['Perfume','Sensitive Lotion','Body Oil','Lotion','Mist'].forEach(c=>wC.appendChild(el('option','',c,{value:c})));
+const sb=el('button','btn','Save Wishlist Item',{type:'button'});
+sb.onclick=()=>{if(!wH.value.trim()||!wN.value.trim())return;items.unshift({id:'w_'+Date.now(),house:wH.value.trim(),name:wN.value.trim(),category:wC.value,family:wC.value==='Sensitive Lotion'?'Clean / Neutral Base':'Amber Vanilla',season:'All',safe:wC.value==='Sensitive Lotion',notes:wNo.value.trim()||'Notes pending',status:'wishlist'});save();render();};
+ed.append(eh,el('label','','House'),wH,el('label','','Name'),wN,el('label','','Category'),wC,el('label','','Notes'),wNo,sb);main.appendChild(ed);addB.onclick=()=>{ed.style.display='block';};
+const fb=el('div','fbar');['All','Perfume','Sensitive Lotion','Lotion','Body Oil','Mist'].forEach(c=>{const ch=el('button','chip'+(wiCat===c?' active':''),c,{type:'button'});ch.onclick=()=>{wiCat=c;render();};fb.appendChild(ch);});main.appendChild(fb);
+list.forEach(w=>{
+const card=el('div','card'),ch=el('div','chead'),lf=el('div');lf.append(el('div','hname',w.house),el('div','sname',w.name));
+const tg=el('div');tg.append(el('span','bcat',w.category),el('span','bcat',w.season==='All'?'All-Season':w.season));if(w.safe)tg.appendChild(el('span','bsafe','Sensitive-Safe'));
+ch.append(lf,el('span','bcat',w.category));
+const ar=el('div','cact');
+const pb=el('button','bact','Move to Wardrobe',{type:'button'});pb.onclick=()=>{items=items.map(x=>x.id===w.id?Object.assign({},x,{status:'verified',category:x.category==='Sensitive Lotion'?'Lotion':x.category}):x);save();render();};
+const db=el('button','bact bdng','Remove',{type:'button'});db.onclick=()=>{items=items.filter(x=>x.id!==w.id);save();render();};
+ar.append(pb,db);card.append(ch,tg,el('div','nline',w.notes),ar);main.appendChild(card);
+});
+}else if(tab==='insights'){
+const all=ward(),tot=all.length||1,fams={};all.forEach(i=>fams[i.family]=(fams[i.family]||0)+1);
+main.append(el('h2','stitle','Collection Insights'),el('p','ssub','Live breakdown of your '+tot+' verified products.'));
+const card=el('div','card');card.appendChild(Object.assign(el('div','hname','Olfactory & Base Profile'),{style:'margin-bottom:10px'}));
+Object.keys(fams).sort((a,b)=>fams[b]-fams[a]).forEach(f=>{const p=Math.round((fams[f]/tot)*100),r=el('div','brow'),mt=el('div','bmeta');mt.append(el('span','',f),el('span','',fams[f]+' ('+p+'%)'));const tr=el('div','btrk'),fl=el('div','bfil');fl.style.width=p+'%';tr.appendChild(fl);r.append(mt,tr);card.appendChild(r);});
+main.appendChild(card);
+}}
+
 
