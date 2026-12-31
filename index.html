@@ -164,5 +164,7 @@ const card=el('div','card');card.appendChild(Object.assign(el('div','hname','Olf
 Object.keys(fams).sort((a,b)=>fams[b]-fams[a]).forEach(f=>{const p=Math.round((fams[f]/tot)*100),r=el('div','brow'),mt=el('div','bmeta');mt.append(el('span','',f),el('span','',fams[f]+' ('+p+'%)'));const tr=el('div','btrk'),fl=el('div','bfil');fl.style.width=p+'%';tr.appendChild(fl);r.append(mt,tr);card.appendChild(r);});
 main.appendChild(card);
 }}
+document.body.append(hdr,main,nav);renderNav();render();
+</script></body></html>
 
 
