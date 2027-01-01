@@ -7,7 +7,7 @@
 </head>
 <body>
 <script>
-const KEY='scent_edit_state_v34';
+const KEY='scent_edit_state_v35';
 const SEED=[
 ['v1','Guerlain','Spiritueuse Double Vanille','Perfume','Amber Vanilla','Cool',0,'Bourbon Vanilla, Benzoin, Rum, Cedar, Incense','verified'],
 ['v2','Dior','Miss Dior Eau de Parfum','Perfume','Floral Chypre','All',0,'Centifolia Rose, Iris, Peony, Creamy Sandalwood, Vanilla','verified'],
@@ -56,9 +56,10 @@ const SEED=[
 ['w24',"Burt's Bees",'Baby Dusting Powder','Sensitive Lotion','Clean / Neutral Base','Warm',1,'Talc-Free Cornstarch, Sodium Bicarbonate, Kaolin & Bentonite Clays','wishlist'],
 ['w25','Megababe','Thigh Rescue Anti-Chafe Stick','Sensitive Lotion','Clean / Neutral Base','Warm',1,'Fragrance-Free Balm • Aloe, Grapeseed Oil, Shea Butter & Vitamin E','wishlist'],
 ['w26','Thayers','Alcohol-Free Rose Petal Witch Hazel','Sensitive Lotion','Clean / Neutral Base','All',1,'Pre-Deodorant Prep • Witch Hazel, Rose Water & Aloe Vera (Let Dry 60s Before Nécessaire)','wishlist'],
-['w27','La Roche-Posay','Lipikar AP+M Triple Repair Cream','Sensitive Lotion','Clean / Neutral Base','All',1,'Fragrance-Free • Shea Butter, Ceramides, Niacinamide (Arms & Neck Barrier)','wishlist']
-];
-  
+['w27','La Roche-Posay','Lipikar AP+M Triple Repair Cream','Sensitive Lotion','Clean / Neutral Base','All',1,'Fragrance-Free • Shea Butter, Ceramides, Niacinamide (Arms & Neck Barrier)','wishlist'],
+['w28','Codex Labs','Antü Refreshing Shower Oil','Body Oil','Clean / Neutral Base','All',1,'Oil-to-Milk Barrier Cleanser • How to Use: Massage onto wet skin in shower, lather into milk, and rinse cleanly before layering lotion/oil.','wishlist'],
+['w29','Cyklar','Restorative Body Balm (Naked / Vanilla Verve / Sacred Santal)','Lotion','Amber Vanilla','All',1,'Shea Butter, Squalane & Plant Oils • How to Use: Warm between palms and press over damp arms/legs; use Naked on sensitive neck skin.','wishlist'],
+['w30','Cyklar','Nutrient-Rich Body Polish (Vanilla Verve or Sacred Santal)','Body Oil','Warm Gourmand','All',0,'1–2x Weekly Creamy Oil Polish • How to Use: Buff gently onto damp arms and legs 1–2x/week in shower, avoiding neck/chest.','wishlist']
 let items=SEED.map(r=>({id:r[0],house:r[1],name:r[2],category:r[3],family:r[4],season:r[5],safe:!!r[6],notes:r[7],status:r[8]}));
 try{const s=localStorage.getItem(KEY);if(s)items=JSON.parse(s);}catch(e){}
 let wCat='All',wSea='All',wiCat='All',showEx=false,tab='wardrobe';
@@ -139,25 +140,43 @@ const list=wish().filter(w=>wiCat==='All'||w.category===wiCat);
 const top=el('div');top.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px';
 const tb=el('div');tb.append(el('h2','stitle','Wishlist'),Object.assign(el('p','ssub',wish().length+' Curated Picks'),{style:'margin:0'}));
 const addB=el('button','btn bsm','+ Add Wish',{type:'button'});top.append(tb,addB);main.appendChild(top);
-const ed=el('div','ed');ed.style.display='none';
+const ed=el('div','ed');ed.style.display='none';let editWishId=null;
 const eh=el('div');eh.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px';
-const cb=el('button','bact','Cancel',{type:'button'});cb.onclick=()=>{ed.style.display='none';};eh.append(Object.assign(el('strong','','Add Wishlist Item'),{style:'font-family:Georgia,serif;font-size:18px'}),cb);
-const wH=el('input','',{},{placeholder:'House'}),wN=el('input','',{},{placeholder:'Product Name'}),wC=el('select'),wNo=el('input','',{},{placeholder:'Notes...'});
+const et=Object.assign(el('strong','','Add Wishlist Item'),{style:'font-family:Georgia,serif;font-size:18px'});
+const cb=el('button','bact','Cancel',{type:'button'});cb.onclick=()=>{ed.style.display='none';};eh.append(et,cb);
+const wH=el('input','',{},{placeholder:'Brand / House'}),wN=el('input','',{},{placeholder:'Product Name'}),wC=el('select'),wNo=el('input','',{},{placeholder:'Key Notes...'}),wUse=el('input','',{},{placeholder:'How to Use (e.g., Apply to damp arms/legs after shower)...'});
 ['Perfume','Sensitive Lotion','Body Oil','Lotion','Mist'].forEach(c=>wC.appendChild(el('option','',c,{value:c})));
 const sb=el('button','btn','Save Wishlist Item',{type:'button'});
-sb.onclick=()=>{if(!wH.value.trim()||!wN.value.trim())return;items.unshift({id:'w_'+Date.now(),house:wH.value.trim(),name:wN.value.trim(),category:wC.value,family:wC.value==='Sensitive Lotion'?'Clean / Neutral Base':'Amber Vanilla',season:'All',safe:wC.value==='Sensitive Lotion',notes:wNo.value.trim()||'Notes pending',status:'wishlist'});save();render();};
-ed.append(eh,el('label','','House'),wH,el('label','','Name'),wN,el('label','','Category'),wC,el('label','','Notes'),wNo,sb);main.appendChild(ed);addB.onclick=()=>{ed.style.display='block';};
+sb.onclick=()=>{
+  if(!wH.value.trim()||!wN.value.trim())return;
+  const noteStr=wNo.value.trim()||'Notes pending';
+  const useStr=wUse.value.trim();
+  const fullNotes=useStr?(noteStr.split(' • How to Use:')[0]+' • How to Use: '+useStr):noteStr;
+  const obj={id:editWishId||'w_'+Date.now(),house:wH.value.trim(),name:wN.value.trim(),category:wC.value,family:wC.value==='Sensitive Lotion'?'Clean / Neutral Base':'Amber Vanilla',season:'All',safe:wC.value==='Sensitive Lotion',notes:fullNotes,status:'wishlist'};
+  if(editWishId)items=items.map(x=>x.id===editWishId?obj:x);
+  else items.unshift(obj);
+  save();render();
+};
+ed.append(eh,el('label','','House'),wH,el('label','','Name'),wN,el('label','','Category'),wC,el('label','','Key Notes'),wNo,el('label','','How to Use'),wUse,sb);main.appendChild(ed);
+addB.onclick=()=>{editWishId=null;et.textContent='Add Wishlist Item';wH.value='';wN.value='';wNo.value='';wUse.value='';ed.style.display='block';};
 const fb=el('div','fbar');['All','Perfume','Sensitive Lotion','Lotion','Body Oil','Mist'].forEach(c=>{const ch=el('button','chip'+(wiCat===c?' active':''),c,{type:'button'});ch.onclick=()=>{wiCat=c;render();};fb.appendChild(ch);});main.appendChild(fb);
 list.forEach(w=>{
 const card=el('div','card'),ch=el('div','chead'),lf=el('div');lf.append(el('div','hname',w.house),el('div','sname',w.name));
 const tg=el('div');tg.append(el('span','bcat',w.category),el('span','bcat',w.season==='All'?'All-Season':w.season));if(w.safe)tg.appendChild(el('span','bsafe','Sensitive-Safe'));
 ch.append(lf,el('span','bcat',w.category));
+const parts=w.notes.split(' • How to Use:');
+const nDiv=el('div','nline',parts[0]);
 const ar=el('div','cact');
+const eb=el('button','bact','Edit',{type:'button'});
+eb.onclick=()=>{editWishId=w.id;et.textContent='Edit Wishlist Item';wH.value=w.house;wN.value=w.name;wC.value=w.category;wNo.value=parts[0];wUse.value=parts[1]||'';ed.style.display='block';ed.scrollIntoView({behavior:'smooth'});};
 const pb=el('button','bact','Move to Wardrobe',{type:'button'});pb.onclick=()=>{items=items.map(x=>x.id===w.id?Object.assign({},x,{status:'verified',category:x.category==='Sensitive Lotion'?'Lotion':x.category}):x);save();render();};
 const db=el('button','bact bdng','Remove',{type:'button'});db.onclick=()=>{items=items.filter(x=>x.id!==w.id);save();render();};
-ar.append(pb,db);card.append(ch,tg,el('div','nline',w.notes),ar);main.appendChild(card);
+ar.append(eb,pb,db);
+card.append(ch,tg,nDiv);
+if(parts[1]){const uDiv=el('div','nline');uDiv.style.cssText='color:var(--esp);background:var(--gsub);padding:8px 10px;border-radius:8px;margin-top:4px';uDiv.textContent='How to Use: '+parts[1];card.appendChild(uDiv);}
+card.appendChild(ar);main.appendChild(card);
 });
-}else if(tab==='insights'){
+
 const all=ward(),tot=all.length||1,fams={};all.forEach(i=>fams[i.family]=(fams[i.family]||0)+1);
 main.append(el('h2','stitle','Collection Insights'),el('p','ssub','Live breakdown of your '+tot+' verified products.'));
 const card=el('div','card');card.appendChild(Object.assign(el('div','hname','Olfactory & Base Profile'),{style:'margin-bottom:10px'}));
