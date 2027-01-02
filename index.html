@@ -130,13 +130,28 @@ const rb=el('button','btn',"Curate Today's Edit",{type:'button'});
 rb.onclick=()=>{const perfs=ward().filter(i=>i.category==='Perfume'),w=sW.value,s=sS.value,p=(s==='date'||w==='evening')?perfs.find(x=>x.name.includes('Babycat')):(s==='work'||w==='warm')?perfs.find(x=>x.name.includes('Miss Dior')):perfs[0];out.innerHTML='';out.appendChild(rBox("Today's Recommendation",p.house+' — '+p.name,[['1. Lotion + Shea Barrier',"Dr. Teal's Lotion + Custom Whipped Raw Shea Balm",'Hydrate arms and neck first so reactive skin stays calm.'],['2. Office & Daytime Spray Guide','1–2 Sprays on Oiled Forearms','Tap wrists gently—never rub—and keep sprays off sensitive neck skin.']]));};
 card.append(el('label','','Weather'),sW,el('label','','Setting'),sS,rb);main.append(card,out);
 }else if(tab==='bath'){
-main.append(el('h2','stitle','Bath & Spa Rituals'),el('p','ssub','Soothing sequences for dry, sensitive skin and lasting fragrance.'),
-rBox('Ritual I • Evening Indulgence','Luxury Bath & Scent Ritual',[['1. Warm Oil or Milk Soak',"L'Occitane Almond Shower Oil or Milk Bath Soak",'Pour 2–3 capfuls under warm (never hot) water—or dissolve a colloidal oat & coconut milk soak—to soften skin without stripping lipids.'],['2. Gentle Sugar Buff (2–3x Weekly)',"Dr. Teal's Shea Butter & Almond Body Sugar Scrub",'After 10 minutes, massage gently over arms, legs, and elbows (skipping delicate neck skin) and rinse lightly.'],['3. Moisture Cushion & Shea Lock',"Dr. Teal's Lotion + Custom Whipped Raw Shea Butter Balm",'Smooth lotion onto damp skin, then press whipped shea balm over forearms, elbows, and neck to seal overnight hydration.'],['4. Intimate Evening Veil','Guerlain Spiritueuse Double Vanille or Kayali Vanilla 28','Mist 1–2 sprays onto shea-primed forearms or pajama/robe collar.']]),
-rBox('Ritual II • Calm & Grounding','Post-Bath Clean Spa Ritual',[['1. Neutral Barrier & Unscented Shea Seal',"Fragrance-Free Lotion + Whipped Raw Shea Balm (Dr. Bronner's Batch)",'Keep skin slightly damp after bathing and press the 100% unscented shea balm over arms and neck so reactive skin stays calm.'],['2. Clean Spa Loungewear Mist','Salt & Stone Santal & Vetiver Body Mist','Spray 2–3 mists onto your robe, loungewear, hair ends, and pillowcase—enjoying Australian sandalwood, iris, and cedar without alcohol on skin.']]));
+main.append(el('h2','stitle','Bath & Spa Rituals'),el('p','ssub','Soothing daily and evening sequences for dry, sensitive skin.'),
+rBox('Daily Routine • Post-Shower Care','Post-Shower Ritual',[
+  ['1. Underarm Tone & Prep',"Thayers Alcohol-Free Rose Petal Witch Hazel",'Swipe onto clean, dry underarms with a cotton pad and let dry completely for 60 seconds.'],
+  ['2. Daily Odor Control',"Nécessaire The Deodorant Fragrance-Free",'Apply after witch hazel dries so mandelic and lactic acids neutralize odor gently without irritation.'],
+  ['3. Under-Bust Sweat & Odor Control',"Carpe Sweat Absorbing Breast Lotion (Unscented)",'Smooth a thin, even layer under breasts and skin folds; allow to dry to a silky powder finish before dressing.'],
+  ['4. Moisture & Barrier Lock',"Custom Whipped Raw Shea Butter Balm or Pure Shea Butter",'Warm a scoop between palms and press onto damp arms, elbows, and sensitive neck skin to seal hydration.'],
+  ['5. Luminous Body Oil Seal',"Dr. Bronner's Unscented Oil, L'Occitane Almond Oil, or Dr. Teal's Oil",'Glide body oil over shea-sealed arms and legs to lock in all-day glow and buffer perfume pulse points.']
+]),
+rBox('Ritual I • Evening Indulgence','Luxury Bath & Scent Ritual',[
+  ['1. Warm Oil or Milk Soak',"L'Occitane Almond Shower Oil, Antü Shower Oil, or Milk Bath Soak",'Pour 2–3 capfuls under warm (never hot) water—or dissolve a colloidal oat & coconut milk soak—to soften skin without stripping lipids.'],
+  ['2. Gentle Sugar Buff (1–2x Weekly)',"Dr. Teal's Sugar Scrub or Cyklar Nutrient-Rich Body Polish",'Massage gently over arms, legs, and elbows (skipping delicate neck skin) and rinse lightly.'],
+  ['3. Moisture Cushion & Shea Lock',"Dr. Teal's Lotion + Custom Whipped Raw Shea Butter Balm",'Smooth lotion onto damp skin, then press whipped shea balm over forearms, elbows, and neck to seal overnight hydration.'],
+  ['4. Intimate Evening Veil','Guerlain Spiritueuse Double Vanille or Kayali Vanilla 28','Mist 1–2 sprays onto shea-primed forearms or pajama/robe collar.']
+]),
+rBox('Ritual II • Calm & Grounding','Post-Bath Clean Spa Ritual',[
+  ['1. Neutral Barrier & Unscented Shea Seal',"Fragrance-Free Lotion + Whipped Raw Shea Balm (Dr. Bronner's Batch)",'Keep skin slightly damp after bathing and press the 100% unscented shea balm over arms and neck so reactive skin stays calm.'],
+  ['2. Clean Spa Loungewear Mist','Salt & Stone Santal & Vetiver Body Mist','Spray 2–3 mists onto your robe, loungewear, hair ends, and pillowcase—enjoying Australian sandalwood, iris, and cedar without alcohol on skin.']
+]));
 }else if(tab==='footcare'){
 main.append(el('h2','stitle','Foot Care & Callus Repair'),el('p','ssub','Gentle, barrier-safe softening protocol for dry heels and calluses.'),
 rBox('Weekly & Nightly Protocol','Velvet Heel & Callus Renewal',[['Step 1 • Warm Softening Soak (10–15 Mins)',"Warm Water + L'Occitane Almond Shower Oil",'Soak feet in warm water with 1–2 capfuls of Almond Shower Oil to soften hardened keratin gently.'],['Step 2 • Light Buffing (Never Over-File)',"Fine Glass Foot File + Dr. Teal's Almond Sugar Scrub",'On damp heels, lightly buff thickened callus areas in one direction—stop while skin still feels cushioned, then polish with scrub.'],['Step 3 • Gentle Smoothing + Rich Cream',"Naturium Mandelic Wash / Urea Cream + L'Occitane Shea Cream",'Smooth rough calluses gently (avoiding cracked skin), then massage rich shea cream over entire feet.'],['Step 4 • Overnight Occlusive Sock Mask','Custom Whipped Raw Shea Butter Balm + Cotton Socks','Coat heels and calluses generously with Whipped Raw Shea Butter Balm and wear breathable cotton socks overnight.']]));
-}else if(tab==='wishlist'){
+
 const list=wish().filter(w=>wiCat==='All'||w.category===wiCat);
 const top=el('div');top.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px';
 const tb=el('div');tb.append(el('h2','stitle','Wishlist'),Object.assign(el('p','ssub',wish().length+' Curated Picks'),{style:'margin:0'}));
