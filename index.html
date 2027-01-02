@@ -130,7 +130,8 @@ const rb=el('button','btn',"Curate Today's Edit",{type:'button'});
 rb.onclick=()=>{const perfs=ward().filter(i=>i.category==='Perfume'),w=sW.value,s=sS.value,p=(s==='date'||w==='evening')?perfs.find(x=>x.name.includes('Babycat')):(s==='work'||w==='warm')?perfs.find(x=>x.name.includes('Miss Dior')):perfs[0];out.innerHTML='';out.appendChild(rBox("Today's Recommendation",p.house+' — '+p.name,[['1. Lotion + Shea Barrier',"Dr. Teal's Lotion + Custom Whipped Raw Shea Balm",'Hydrate arms and neck first so reactive skin stays calm.'],['2. Office & Daytime Spray Guide','1–2 Sprays on Oiled Forearms','Tap wrists gently—never rub—and keep sprays off sensitive neck skin.']]));};
 card.append(el('label','','Weather'),sW,el('label','','Setting'),sS,rb);main.append(card,out);
 }else if(tab==='bath'){
-main.append(el('h2','stitle','Bath & Spa Rituals'),el('p','ssub','Soothing daily and evening sequences for dry, sensitive skin.'),
+main.append(el('h2','stitle','Post-Shower, Bath & Spa Rituals'),el('p','ssub','Soothing daily and evening sequences for dry, sensitive skin.'),
+
 rBox('Daily Routine • Post-Shower Care','Post-Shower Ritual',[
   ['1. Underarm Tone & Prep',"Thayers Alcohol-Free Rose Petal Witch Hazel",'Swipe onto clean, dry underarms with a cotton pad and let dry completely for 60 seconds.'],
   ['2. Daily Odor Control',"Nécessaire The Deodorant Fragrance-Free",'Apply after witch hazel dries so mandelic and lactic acids neutralize odor gently without irritation.'],
