@@ -77,7 +77,8 @@ const exBtn=el('button','ptog','Verified Only',{type:'button'});
 exBtn.onclick=()=>{showEx=!showEx;exBtn.textContent=showEx?'Examples: Shown':'Verified Only';render();};
 hrow.appendChild(exBtn);hdr.appendChild(hrow);
 const main=el('main'),nav=el('nav');
-const TABS=[['wardrobe','Wardrobe'],['layer','Layer Me'],['sotd','Scent of Day'],['bath','Bath & Spa'],['footcare','Foot Care'],['wishlist','Wishlist'],['insights','Insights']];
+const TABS=[['wardrobe','Wardrobe'],['layer','Layer Me'],['sotd','Scent of Day'],['bath','Shower, Bath & Spa'],['footcare','Foot Care'],['wishlist','Wishlist'],['insights','Insights']];
+
 function renderNav(){nav.innerHTML='';TABS.forEach(([k,l])=>{const b=el('button',tab===k?'active':'',l,{type:'button'});b.onclick=()=>{tab=k;renderNav();render();};nav.appendChild(b);});}
 function rBox(eye,head,steps){const box=el('div','rbox');box.appendChild(el('span','slbl',eye));const h=el('div','sttl',head);h.style.cssText='color:var(--glt);font-size:21px;margin-bottom:8px';box.appendChild(h);steps.forEach(s=>{const r=el('div','rstep');r.appendChild(el('div','slbl',s[0]));if(s[1])r.appendChild(el('div','sttl',s[1]));if(s[2])r.appendChild(el('div','sdsc',s[2]));box.appendChild(r);});return box;}
 function render(){
