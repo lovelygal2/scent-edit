@@ -60,6 +60,7 @@ const SEED=[
 ['w28','Codex Labs','Antü Refreshing Shower Oil','Body Oil','Clean / Neutral Base','All',1,'Oil-to-Milk Barrier Cleanser • How to Use: Massage onto wet skin in shower, lather into milk, and rinse cleanly before layering lotion/oil.','wishlist'],
 ['w29','Cyklar','Restorative Body Balm (Naked / Vanilla Verve / Sacred Santal)','Lotion','Amber Vanilla','All',1,'Shea Butter, Squalane & Plant Oils • How to Use: Warm between palms and press over damp arms/legs; use Naked on sensitive neck skin.','wishlist'],
 ['w30','Cyklar','Nutrient-Rich Body Polish (Vanilla Verve or Sacred Santal)','Body Oil','Warm Gourmand','All',0,'1–2x Weekly Creamy Oil Polish • How to Use: Buff gently onto damp arms and legs 1–2x/week in shower, avoiding neck/chest.','wishlist']
+  ];
 let items=SEED.map(r=>({id:r[0],house:r[1],name:r[2],category:r[3],family:r[4],season:r[5],safe:!!r[6],notes:r[7],status:r[8]}));
 try{const s=localStorage.getItem(KEY);if(s)items=JSON.parse(s);}catch(e){}
 let wCat='All',wSea='All',wiCat='All',showEx=false,tab='wardrobe';
