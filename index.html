@@ -160,10 +160,11 @@ rBox('Ritual II • Calm & Grounding','Post-Bath Clean Spa Ritual',[
   ['1. Neutral Barrier & Unscented Shea Seal',"Fragrance-Free Lotion + Whipped Raw Shea Balm (Dr. Bronner's Batch)",'Keep skin slightly damp after bathing and press the 100% unscented shea balm over arms and neck so reactive skin stays calm.'],
   ['2. Clean Spa Loungewear Mist','Salt & Stone Santal & Vetiver Body Mist','Spray 2–3 mists onto your robe, loungewear, hair ends, and pillowcase—enjoying Australian sandalwood, iris, and cedar without alcohol on skin.']
 ]));
-
+}else if(tab==='footcare'){
 main.append(el('h2','stitle','Foot Care & Callus Repair'),el('p','ssub','Gentle, barrier-safe softening protocol for dry heels and calluses.'),
 rBox('Weekly & Nightly Protocol','Velvet Heel & Callus Renewal',[['Step 1 • Warm Softening Soak (10–15 Mins)',"Warm Water + L'Occitane Almond Shower Oil",'Soak feet in warm water with 1–2 capfuls of Almond Shower Oil to soften hardened keratin gently.'],['Step 2 • Light Buffing (Never Over-File)',"Fine Glass Foot File + Dr. Teal's Almond Sugar Scrub",'On damp heels, lightly buff thickened callus areas in one direction—stop while skin still feels cushioned, then polish with scrub.'],['Step 3 • Gentle Smoothing + Rich Cream',"Naturium Mandelic Wash / Urea Cream + L'Occitane Shea Cream",'Smooth rough calluses gently (avoiding cracked skin), then massage rich shea cream over entire feet.'],['Step 4 • Overnight Occlusive Sock Mask','Custom Whipped Raw Shea Butter Balm + Cotton Socks','Coat heels and calluses generously with Whipped Raw Shea Butter Balm and wear breathable cotton socks overnight.']]));
 }else if(tab==='wishlist'){
+
 const list=wish().filter(w=>wiCat==='All'||w.category===wiCat);
 
 const top=el('div');top.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px';
