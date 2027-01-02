@@ -7,7 +7,7 @@
 </head>
 <body>
 <script>
-const KEY='scent_edit_state_v35';
+const KEY='scent_edit_state_v42';
 const SEED=[
 ['v1','Guerlain','Spiritueuse Double Vanille','Perfume','Amber Vanilla','Cool',0,'Bourbon Vanilla, Benzoin, Rum, Cedar, Incense','verified'],
 ['v2','Dior','Miss Dior Eau de Parfum','Perfume','Floral Chypre','All',0,'Centifolia Rose, Iris, Peony, Creamy Sandalwood, Vanilla','verified'],
@@ -59,8 +59,12 @@ const SEED=[
 ['w27','La Roche-Posay','Lipikar AP+M Triple Repair Cream','Sensitive Lotion','Clean / Neutral Base','All',1,'Fragrance-Free • Shea Butter, Ceramides, Niacinamide (Arms & Neck Barrier)','wishlist'],
 ['w28','Codex Labs','Antü Refreshing Shower Oil','Body Oil','Clean / Neutral Base','All',1,'Oil-to-Milk Barrier Cleanser • How to Use: Massage onto wet skin in shower, lather into milk, and rinse cleanly before layering lotion/oil.','wishlist'],
 ['w29','Cyklar','Restorative Body Balm (Naked / Vanilla Verve / Sacred Santal)','Lotion','Amber Vanilla','All',1,'Shea Butter, Squalane & Plant Oils • How to Use: Warm between palms and press over damp arms/legs; use Naked on sensitive neck skin.','wishlist'],
-['w30','Cyklar','Nutrient-Rich Body Polish (Vanilla Verve or Sacred Santal)','Body Oil','Warm Gourmand','All',0,'1–2x Weekly Creamy Oil Polish • How to Use: Buff gently onto damp arms and legs 1–2x/week in shower, avoiding neck/chest.','wishlist']
-  ];
+['w30','Cyklar','Nutrient-Rich Body Polish (Vanilla Verve or Sacred Santal)','Body Oil','Warm Gourmand','All',0,'1–2x Weekly Creamy Oil Polish • How to Use: Buff gently onto damp arms and legs 1–2x/week in shower, avoiding neck/chest.','wishlist'],
+['w31','WaterWipes','Original Baby Wipes (Individually Wrapped Singles)','Sensitive Lotion','Clean / Neutral Base','Warm',1,'99.9% Water & Fruit Extract • How to Use: Wipe underarms, under-bust, and neck folds first to lift sweat and salt without alcohol or fragrance.','wishlist'],
+['w32','Tower 28','SOS Daily Rescue Facial Spray (1 oz Travel Mini)','Sensitive Lotion','Clean / Neutral Base','Warm',1,'Hypochlorous Acid • How to Use: Mist onto wiped underarms or skin folds and let air-dry 30 seconds to neutralize odor bacteria fast.','wishlist'],
+['w33','Carpe','Underarm & Breast Lotion (Travel Mini)','Sensitive Lotion','Clean / Neutral Base','Warm',1,'Sweat-Absorbing Lotion-to-Powder • How to Use: Apply a pea-sized dab onto dry skin under breasts or folds to absorb moisture and prevent chafe.','wishlist']
+];
+
 let items=SEED.map(r=>({id:r[0],house:r[1],name:r[2],category:r[3],family:r[4],season:r[5],safe:!!r[6],notes:r[7],status:r[8]}));
 try{const s=localStorage.getItem(KEY);if(s)items=JSON.parse(s);}catch(e){}
 let wCat='All',wSea='All',wiCat='All',showEx=false,tab='wardrobe';
@@ -138,7 +142,13 @@ rBox('Daily Routine • Post-Shower Care','Post-Shower Ritual',[
   ['2. Daily Odor Control',"Nécessaire The Deodorant Fragrance-Free",'Apply after witch hazel dries so mandelic and lactic acids neutralize odor gently without irritation.'],
   ['3. Under-Bust Sweat & Odor Control',"Carpe Sweat Absorbing Breast Lotion (Unscented)",'Smooth a thin, even layer under breasts and skin folds; allow to dry to a silky powder finish before dressing.'],
   ['4. Moisture & Barrier Lock',"Custom Whipped Raw Shea Butter Balm or Pure Shea Butter",'Warm a scoop between palms and press onto damp arms, elbows, and sensitive neck skin to seal hydration.'],
-  ['5. Luminous Body Oil Seal',"Dr. Bronner's Unscented Oil, L'Occitane Almond Oil, or Dr. Teal's Oil",'Glide body oil over shea-sealed arms and legs to lock in all-day glow and buffer perfume pulse points.']
+    ['5. Luminous Body Oil Seal',"Dr. Bronner's Unscented Oil, L'Occitane Almond Oil, or Dr. Teal's Oil",'Glide body oil over shea-sealed arms and legs to lock in all-day glow and buffer perfume pulse points.']
+]),
+rBox('On-The-Go • Hot Summer Heat','Summer Purse Refresh Kit',[
+  ['1. Lift Sweat & Salt',"WaterWipes or Honest Fragrance-Free Wipes (Singles)",'Wipe underarms, under-bust, and neck folds first so sweat and salt are lifted without stinging sensitive skin.'],
+  ['2. Neutralize Odor Bacteria Fast',"Tower 28 SOS Spray (1 oz) or Briotech Hypochlorous Acid",'Mist onto wiped skin and let air-dry for 30 seconds to eliminate odor bacteria with zero scent clash.'],
+  ['3. Absorb Moisture & Prevent Chafe',"Carpe Travel Lotion or Burt's Bees Dusting Powder",'Dab onto dry skin under breasts or inner thighs so skin stays matte, cool, and friction-free.'],
+  ['4. Perfume-Safe Touch-Up',"Travel Atomizer on Oiled Forearms or Clothes",'Never spray perfume directly over sweaty skin—refresh only onto oiled forearms or clothing after wiping.']
 ]),
 rBox('Ritual I • Evening Indulgence','Luxury Bath & Scent Ritual',[
   ['1. Warm Oil or Milk Soak',"L'Occitane Almond Shower Oil, Antü Shower Oil, or Milk Bath Soak",'Pour 2–3 capfuls under warm (never hot) water—or dissolve a colloidal oat & coconut milk soak—to soften skin without stripping lipids.'],
@@ -150,7 +160,7 @@ rBox('Ritual II • Calm & Grounding','Post-Bath Clean Spa Ritual',[
   ['1. Neutral Barrier & Unscented Shea Seal',"Fragrance-Free Lotion + Whipped Raw Shea Balm (Dr. Bronner's Batch)",'Keep skin slightly damp after bathing and press the 100% unscented shea balm over arms and neck so reactive skin stays calm.'],
   ['2. Clean Spa Loungewear Mist','Salt & Stone Santal & Vetiver Body Mist','Spray 2–3 mists onto your robe, loungewear, hair ends, and pillowcase—enjoying Australian sandalwood, iris, and cedar without alcohol on skin.']
 ]));
-}else if(tab==='footcare'){
+
 main.append(el('h2','stitle','Foot Care & Callus Repair'),el('p','ssub','Gentle, barrier-safe softening protocol for dry heels and calluses.'),
 rBox('Weekly & Nightly Protocol','Velvet Heel & Callus Renewal',[['Step 1 • Warm Softening Soak (10–15 Mins)',"Warm Water + L'Occitane Almond Shower Oil",'Soak feet in warm water with 1–2 capfuls of Almond Shower Oil to soften hardened keratin gently.'],['Step 2 • Light Buffing (Never Over-File)',"Fine Glass Foot File + Dr. Teal's Almond Sugar Scrub",'On damp heels, lightly buff thickened callus areas in one direction—stop while skin still feels cushioned, then polish with scrub.'],['Step 3 • Gentle Smoothing + Rich Cream',"Naturium Mandelic Wash / Urea Cream + L'Occitane Shea Cream",'Smooth rough calluses gently (avoiding cracked skin), then massage rich shea cream over entire feet.'],['Step 4 • Overnight Occlusive Sock Mask','Custom Whipped Raw Shea Butter Balm + Cotton Socks','Coat heels and calluses generously with Whipped Raw Shea Butter Balm and wear breathable cotton socks overnight.']]));
 }else if(tab==='wishlist'){
