@@ -193,9 +193,9 @@ const db=el('button','bact bdng','Remove',{type:'button'});db.onclick=()=>{items
 ar.append(eb,pb,db);
 card.append(ch,tg,nDiv);
 if(parts[1]){const uDiv=el('div','nline');uDiv.style.cssText='color:var(--esp);background:var(--gsub);padding:8px 10px;border-radius:8px;margin-top:4px';uDiv.textContent='How to Use: '+parts[1];card.appendChild(uDiv);}
-card.appendChild(ar);main.appendChild(card);
+card.append(ar);main.appendChild(card);
 });
-
+}else if(tab==='insights'){
 const all=ward(),tot=all.length||1,fams={};all.forEach(i=>fams[i.family]=(fams[i.family]||0)+1);
 main.append(el('h2','stitle','Collection Insights'),el('p','ssub','Live breakdown of your '+tot+' verified products.'));
 const card=el('div','card');card.appendChild(Object.assign(el('div','hname','Olfactory & Base Profile'),{style:'margin-bottom:10px'}));
@@ -204,5 +204,6 @@ main.appendChild(card);
 }}
 document.body.append(hdr,main,nav);renderNav();render();
 </script></body></html>
+
 
 
